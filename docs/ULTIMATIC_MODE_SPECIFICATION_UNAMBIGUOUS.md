@@ -2,7 +2,7 @@
 
 **Author:** Paweł (SP5DNA) + Claude AI
 
-**Revision:** 2026-11-17
+**Revision:** 2026-12-31
 
 **Status:** Normative implementation requirements (Sections 1–14); informative historical source, examples and checklist (Annexes A–D).
 
@@ -10,7 +10,7 @@
 
 This specification defines deterministic Ultimatic behavior independently of hardware, programming language and scheduler. It preserves squeeze operation: a held first paddle can remain closed while the opposite paddle takes control; releasing the controlling paddle returns output to the other paddle if it is still held and no stored request has precedence.
 
-It defines deterministic implementation requirements, not an electrically exact replica of the 1955 circuit. A re-press of the type currently being sent is never stored as a request (Section 10.1); a held paddle repeats instead. The historical source is preserved in Annex A.
+It defines deterministic implementation requirements, not an electrically exact replica of the 1955 circuit. A re-press of the type currently being sent is never stored as a request (Section 10.1); a held paddle repeats instead. The historical sources are listed in Annex A.
 
 ## 2. Normative terms
 
@@ -170,9 +170,27 @@ Annex B uses a monotonic clock and a bounded pending FIFO. The example constant 
 
 ---
 
-# Annex A — Original source text (informative)
+# Annex A — Original sources (informative)
 
-Primary source: **QST Magazine, May 1955**, "Summary of Actions of the Keys."
+Both sources are the two parts of John Kaye, W6SRY, "The All-Electronic 'Ultimatic' Keyer," the first twin-lever Ultimatic design. Earlier Kaye designs (QST, February 1953; US patent 2,658,946) used a single-lever key and are not sources for this specification.
+
+## A.1 — Part I: Construction and Handling (QST, April 1955, p. 11)
+
+Scanned original available at: [https://www.worldradiohistory.com/Archive-DX/QST/50s/QST-1955-04.pdf][2]
+
+The operating description in Part I is summarized here in this specification's own words; see the original for its exact wording and worked examples.
+
+1. Holding one key produces a series of its type until the opposite key is also closed. After the character in progress, output switches to the opposite type even with both keys closed.
+2. Releasing either key gives output corresponding to the key that is still closed.
+3. While one key is held, a single opposite-type character can be injected by a brief closure of the other key at any time after the start of the preceding character.
+4. If both keys are released together, the final character(s) follow the key closed last; if they are released one at a time, they follow the key still closed.
+5. Overlapping key motions do not matter; the only requirement is that the keys are closed in the order of the characters to be sent.
+6. The article's examples include "?", "3", "CQ" and "C" sent from one held key with the other added or flicked, and "C" from two quick squeezes that set both memories.
+
+**Relationship to this specification:** Points 1 and 2 directly support Section 8 (priority 2: the latest-closed paddle controls while both are held; priority 3: return to the still-held paddle) and T4. Point 3 supports opposite-type memory (Section 5.1, T3, T5, T7). Point 4 follows from Sections 7–8 (stored requests plus `last_touched`). Point 5 supports order fidelity (Section 5.4, T6). The article's held-paddle examples ("?", "3", and "C" with flicked dots) can be reproduced with these rules. Its alternative of sending "C" with two quick squeezes generally cannot: the second squeeze has to set the memory of the element type then being sent, which Section 10.1 deliberately does not allow. Part I states no explicit rule for this case, but the example relies on it. The original keyer used its own time base with automatic letter spacing; this specification starts an element immediately from IDLE and leaves letter spacing to the operator (Sections 3 and 13).
+
+## A.2 — Part II: "Summary of Actions of the Keys" (QST, May 1955, p. 36)
+
 Scanned original available at: [https://www.worldradiohistory.com/Archive-DX/QST/50s/QST-1955-05.pdf][1]
 Reproduced unchanged as historical evidence. In this quotation, "character" often means a dot or dash element, not a whole Morse letter. Not every normative rule is claimed to be a direct restatement of this source; in particular, Section 10.1 is a specification choice.
 
@@ -373,3 +391,4 @@ Expected per Section 8/10 and T8:
 - [ ] Pass T1–T12, the C.1–C.3 timelines and their mirrored versions.
 
 [1]: https://www.worldradiohistory.com/Archive-DX/QST/50s/QST-1955-05.pdf
+[2]: https://www.worldradiohistory.com/Archive-DX/QST/50s/QST-1955-04.pdf

@@ -4,7 +4,7 @@ A hardware-independent specification of Ultimatic CW keying for developers imple
 
 **[Read the full specification →](docs/ULTIMATIC_MODE_SPECIFICATION_UNAMBIGUOUS.md)**
 
-**Revision:** 2026-11-17 · [Revision history](CHANGELOG.md)
+**Revision:** 2026-12-31 · [Revision history](CHANGELOG.md)
 
 The document includes the selection and memory rules, reference pseudocode, conformance tests, timing diagrams, and the historical QST source. Start with Sections 3–10 for behavior, Section 12 for scenarios, or Annex C for worked examples. To check the reference sketch or reuse its timelines in your implementation, see the [reference check guide](tests/README.md).
 
