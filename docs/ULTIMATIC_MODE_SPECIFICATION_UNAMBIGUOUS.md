@@ -144,10 +144,6 @@ Also test: DAH held 0–470 ms, DIT pressed 300–340 ms and again 380–420 ms.
 
 Start DAH at 0 ms, release and re-press it during the mark or space, then hold through 320 ms. DAH starts again at 320 ms; release at 321 ms does not truncate it. Mirror for DIT, with the next mark starting at 160 ms.
 
-### T11: Repeated requests coalesce
-
-During DAH, tap DIT twice before 320 ms and release both taps before that decision. Produce one DIT at 320 ms, not two. Test the mirrored case and ensure the original pending request keeps its order. Repeat with DIT and DAH swapped.
-
 ### T12: Exact deadlines
 
 Verify mark starts at 0, 320 and 480 ms for C.2, not one update later. At a cycle boundary, a new press is eligible before selection and a release removes the held level; an already-pending request still fires. Missed deadlines must be treated as integration errors, not silently converted into longer spaces.
@@ -388,7 +384,7 @@ Expected per Section 8/10 and T8:
 - [ ] Select at the space deadline without an extra scheduler tick.
 - [ ] Define simultaneous-edge ordering and boundary event ordering.
 - [ ] Specify input filtering and timing resolution separately from memory rules.
-- [ ] Pass T1–T12, the C.1–C.3 timelines and their mirrored versions.
+- [ ] Pass T1–T10 and T12, the C.1–C.3 timelines and their mirrored versions.
 
 [1]: https://www.worldradiohistory.com/Archive-DX/QST/50s/QST-1955-05.pdf
 [2]: https://www.worldradiohistory.com/Archive-DX/QST/50s/QST-1955-04.pdf

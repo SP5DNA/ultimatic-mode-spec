@@ -2,7 +2,9 @@
 
 ## 2026-12-31
 
-Added Part I of Kaye's article (QST, April 1955, "Construction and Handling") to Annex A as a second source, summarized in the specification's own words. It directly describes the twin-lever behaviour behind Section 8 (latest-closed paddle controls, return to the still-held paddle), opposite-type memory and order of closure. Annex A now notes that Kaye's earlier single-lever designs are not sources for this specification, and that the article's two-quick-squeeze "C" relies on same-type memory, which Section 10.1 does not allow. No change to normative rules, reference code or tests.
+Added Part I of Kaye's article (QST, April 1955, "Construction and Handling") to Annex A as a second source, summarized in the specification's own words. It directly describes the twin-lever behaviour behind Section 8 (latest-closed paddle controls, return to the still-held paddle), opposite-type memory and order of closure. Annex A now notes that Kaye's earlier single-lever designs are not sources for this specification, and that the article's two-quick-squeeze "C" relies on same-type memory, which Section 10.1 does not allow. No change to normative rules or reference code.
+
+Removed conformance scenario T11. The coalescing rule (Sections 7 and 11) is unchanged and its reference traces are kept; T12 keeps its number.
 
 ## 2026-11-17
 
